@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dual Peak • Personal Routine</title><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/streak.css"><link rel="stylesheet" href="css/roadmap.css"><link rel="stylesheet" href="css/visual-analytics.css"></head><body>
+<div id="notices" role="status" aria-live="polite" aria-relevant="additions"></div>
+<div id="gate">Connecting to Dual Peak…</div><main hidden>
+<header>
+<div class="eyebrow">PERSONAL DEVELOPMENT / 01</div>
+<div class="row"><small id="account"></small><button id="theme">◐ Theme</button><button id="logout">Sign out</button></div></header><div class="row" id="syncRow"><small id="cloud" role="status"></small><button id="retrySave" hidden>Retry</button><button id="rescue" hidden>Download backup</button></div>
+<div class="hero">
+<div class="eyebrow">YOUR DUAL-PEAK ROUTINE</div><h1>Build skills.<br>Protect your energy.</h1><small id="today"></small></div>
+<div class="grid routine-summary">
+<div class="card"><small>Now</small><div class="stat" id="nowName"></div><span id="nowTime"></span></div>
+<div class="card"><small>Up next</small><div class="stat" id="nextName"></div><span id="nextTime"></span></div>
+<div class="card"><small>Time invested today</small><div class="stat" id="dayTime"></div><span id="dayGoal"></span></div>
+</div>
+<nav id="nav">
+<button data-tab="timer">Timer</button>
+<button data-tab="daily" class="active">Daily routine</button>
+<button data-tab="editor">Edit routine</button>
+<button data-tab="reminders">Manage reminders</button>
+<button data-tab="journal">Daily journal</button>
+<button data-tab="analytics">Analytics</button>
+<button data-tab="roadmap">Roadmap</button></nav>
+<section id="timer">
+<button id="cityBadge" class="card" aria-label="Open Streak City in Analytics">
+  <canvas id="tinyCity" width="385" height="265" aria-hidden="true"></canvas>
+  <span class="badgeCopy"><span class="eyebrow">Daily streak</span>
+    <strong id="tinyCount"></strong><span id="tinyQuote"></span><small id="tinyCredit"></small><small id="tinyFreeze"></small></span>
+  <span class="cityLink">View city ↗</span>
+</button>
+<div class="card productivityCompact">
+<div class="eyebrow">MONTHLY PRODUCTIVITY · DUAL PEAK</div>
+<div class="row"><span class="birdEmblem" id="timerBird" role="img"></span><strong id="productivityTimerScore" class="stat">—</strong><span id="productivityTimerMonth" class="muted"></span><button id="openProductivity" type="button">View analytics</button></div>
+<small>Based on saved activity records, not the running timer.</small></div>
+<div class="card timerpanel">
+<div class="eyebrow">FOCUS SESSION</div>
+<h2>Live activity timer</h2><p id="timerActivity">Choose an activity to begin</p>
+<div class="timerdial"><div>
+<div id="clock">00:00:00</div><small id="timerState">Ready</small></div></div>
+<div class="row timerbuttons">
+<button id="startTimer">Start</button>
+<button id="pauseTimer">Pause</button>
+<button id="saveTimer">Save session</button>
+<button id="resetTimer">Reset</button>
+<button id="fullTimer">Full screen</button></div><p id="timerMessage" role="status"></p><small>Elapsed time is retained across refreshes. Pause whenever you need a break. Saved sessions add to daily totals.</small></div>
+<div class="card">
+<h2>Recent saved sessions</h2>
+<div id="sessionList"></div></div><dialog id="chooseActivity">
+<h2>Select activity</h2><p>Choose the activity for this session.</p>
+<div id="choices" class="grid"></div>
+<button id="cancelChoice">Cancel</button></dialog></section>
+<section id="daily" class="active">
+<div class="split">
+<div class="card">
+<h2>Daily timeline</h2>
+<div id="timeline"></div></div><div>
+<div class="card">
+<h2>Activity time tracker</h2>
+<div id="tracker">
+  <label class="field">Record date<input type="date" id="trackDate"></label>
+  <label class="field">Activity<select id="trackActivity"></select></label>
+  <div class="durationpair">
+    <label class="field">Hours<input id="trackHours" type="number" inputmode="numeric" min="0" max="24" step="1" required></label>
+    <label class="field">Minutes<input id="trackMinutes" type="number" inputmode="numeric" min="0" max="59" step="1" required></label>
+  </div>
+  <small id="trackHelp">Enter the activity’s total for this date, including timer sessions. Changes save automatically.</small>
+  <button id="saveTime">Save activity time</button>
+  <small id="timeStatus" role="status"></small>
+  <div class="row daySummary">
+    <div><small>All activities · Day total</small><div class="stat" id="total">0h 0m</div></div>
+    <button id="resetTime">Clear whole day</button>
+  </div>
+</div></div>
+<div class="card">
+<h2>Daily reminders</h2>
+<div id="checks"></div>
+<button data-tab="reminders">Manage reminders</button></div></div></div></section>
+<section id="editor">
+<div class="card"><h2>Import or export routine</h2><p>Import a schedule, tracker activities and daily reference target. Existing activity history, roadmap and journal are preserved. Finish any active timer first.</p><div class="row"><label>Import routine JSON <input type="file" id="importRoutine" accept="application/json"></label><button id="exportRoutine">Export routine</button><button id="sampleRoutine">Download sample routine</button></div></div>
+<div class="card">
+<h2>Schedule editor</h2><p>Edit your timeline independently of the dashboard. Rows appear in the order shown.</p>
+<div id="slotEditor"></div>
+<div class="row">
+<button id="addSlot">+ Activity</button>
+<button id="saveSlots">Save schedule</button>
+<button id="defaultSlots">Restore default</button></div></div>
+<div class="card">
+<h2>Activity tracker editor</h2><p>Customize the activities you record. Removing an activity preserves its historical records.</p>
+<div id="activityEditor"></div>
+<div class="row">
+<button id="addActivity">+ Tracker activity</button>
+<button id="saveActivities">Save tracker</button></div></div>
+<div id="editStatus" role="status"></div></section>
+<section id="reminders">
+<div class="card">
+<h2>Create or edit reminder</h2>
+<form id="remForm"><label class="field">Task<input id="remTitle" required maxlength="200"></label>
+<div class="grid"><label class="field">Date<input id="remDate" type="date" required></label><div class="field">Time (24-hour)
+<div class="remClock"><select id="remHour" aria-label="Hour, 00 to 23" required></select><b>:</b><select id="remMinute" aria-label="Minute, 00 to 59" required></select></div></div>
+<label class="field">Repeat<select id="remRepeat"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="weekdays">Weekdays</option></select></label><label class="field">Notify before (optional, minutes)<input id="remLead" type="number" min="0" max="10080" step="1" placeholder="At scheduled time only"></label></div>
+<p id="remPreview" aria-live="polite"></p>
+<div class="row">
+<button type="submit">Save reminder</button>
+<button type="button" id="cancelRem">Cancel / new</button>
+</div></form><p id="remStatus" role="status"></p><small>Keep Dual Peak open for in-app alerts. A sleeping device or suspended tab can delay or prevent alerts. Monthly reminders use the last day in shorter months.</small></div>
+<div class="card">
+<h2>Your reminders</h2>
+<div id="remList"></div></div></section>
+<section id="journal">
+<div class="card">
+<h2>Daily journal</h2><p>Write or update an entry for any date. Entries are saved to your account.</p><label class="field">Date<input type="date" id="date"></label>
+<div class="grid"><label class="field">Morning focus<select id="morning"></select></label><label class="field">Afternoon energy<select id="afternoon"></select></label><label class="field">Evening focus<select id="evening"></select></label><label class="field">Sleep quality<select id="quality"></select></label><label class="field">Bedtime<input type="time" id="bed"></label><label class="field">Wake time<input type="time" id="wake"></label></div><label class="field">Notes (mock performance, fatigue, household commitments, etc.)<textarea id="notes"></textarea></label>
+<div class="row">
+<button id="save">Save entry</button>
+<button id="export">Export journal JSON</button><span id="status" role="status"></span></div></div>
+<div class="card">
+<h2>Journal history</h2>
+<div id="entries"></div></div></section>
+<section id="analytics">
+<div class="card">
+<div class="eyebrow">YOUR LEARNING HISTORY</div>
+<h2>Activity analytics</h2>
+<div class="toolbar" id="periods">
+<button data-period="day">Day</button>
+<button data-period="week" class="active">Week</button>
+<button data-period="month">Month</button>
+<button data-period="year">Year</button><input type="date" id="anchor">
+<button id="prevPeriod">←</button>
+<button id="nextPeriod">→</button></div><p id="range"></p><p>Daily reference target (hours &amp; min)</p>
+<div class="durationpair"><label class="field">Hours<input type="number" id="goalHours" min="0" max="24"></label><label class="field">Minutes<input type="number" id="goalMinutes" min="0" max="59"></label></div><small>Targets are planning references, not obligations. Changing this setting updates the comparison for all dates.</small></div>
+<div class="card">
+<div class="eyebrow">TODAY / GOAL PROGRESS</div>
+<div id="todayGoal" class="goalbig"></div>
+<div class="bar goalbar"><i id="todayFill"></i></div><small id="todayNote"></small></div>
+<details id="streakCity" class="card"><summary>Streak City · expand or collapse</summary>
+  <div class="cityHeader row"><h2>Streak City</h2><button id="motion"></button></div>
+  <div class="cityLayout">
+    <div id="sky"><canvas id="city" width="1540" height="1060" role="img"></canvas></div>
+    <div class="cityInfo">
+      <div id="streakLabel" class="eyebrow"></div>
+      <strong id="cityCount"></strong><p id="cityQuote"></p>
+      <h3 id="cityName"></h3><p id="cityDesc"></p>
+      <progress id="cityProgress" max="100"></progress><small id="cityNext"></small>
+      <p id="actual"></p><button id="backLive" hidden>Return to my streak</button>
+    </div>
+  </div>
+  <div class="cityFoot"><strong id="todayCredit"></strong>
+    <p>Earn one streak day when your tracked time reaches <span id="dailyMinimum"></span> across all activities. Saved timer sessions and manual totals count together. Your Analytics goal is separate.</p>
+    <div class="freezeBox">
+      <div class="row"><strong id="freezeBalance"></strong><div id="freezeGems" aria-hidden="true"></div></div>
+      <p id="freezeProgress"></p><p id="freezeUsed" hidden></p>
+      <small>Earn one freeze every 20 study days. Each freeze automatically protects one missed day at midnight. Protected days keep your streak going without increasing it.</small>
+    </div>
+    <details id="explore"><summary>Explore milestones</summary>
+      <p>Preview any day without changing your streak.</p>
+      <div class="row"><input id="previewDay" aria-label="Preview day" type="range" min="0" max="550"><button id="growth">Play growth</button></div>
+      <div id="milestones"></div>
+    </details>
+  </div>
+</details>
+<div id="comparisonMetrics" class="grid"></div>
+<p class="muted">Comparisons use elapsed equivalent periods. Imported session counts are available only for complete source months; manual records are not sessions.</p>
+<div class="card" id="productivityCard">
+<div class="eyebrow">RECORDED ACTIVITY · DUAL PEAK</div><h2>Productivity score</h2>
+<div class="row"><span class="birdEmblem" id="analyticsBird" role="img"></span><div class="stat" id="productivityScore">—</div></div><progress id="productivityMeter" max="100" value="0" aria-label="Productivity score"></progress>
+<div class="productivityDetails"><div><small>Daily target progress (70%)</small><strong id="productivityProgress">—</strong></div><div><small>Recorded activity days (30%)</small><strong id="productivityConsistency">—</strong></div></div>
+<details><summary>How the score works</summary><p>70% average daily target progress (capped at 100% each day), plus 30% share of days with recorded activity. Future days and today before any activity is saved are excluded. Past unrecorded days count as zero recorded activity. The selected analytics period and current reference target determine the score. Rest is valuable; this is a record-based indicator, not a measure of learning quality or personal worth. Historical StudyGroup scores use an unknown formula and are not interchangeable.</p></details></div>
+<div class="card"><h2>Imported historical statistics</h2><p>Original monthly StudyGroup scores and subject totals. These are separate from Dual Peak scores and are not added to daily time.</p><div id="historicalStats"></div></div><div class="grid" id="metrics"></div>
+<div class="vizgrid">
+<div class="card">
+<h2>Time distribution</h2>
+<div id="donut" class="donut"><span id="donutTotal"></span></div>
+<div id="legend"></div></div>
+<div class="card">
+<h2>Hours invested by activity</h2>
+<div id="activityBars"></div></div></div>
+<div class="vizgrid">
+<div class="card trend">
+<h2>Weekly trend</h2>
+<div id="weekTrend"></div></div>
+<div class="card trend">
+<h2>Monthly trend</h2>
+<div id="monthTrend"></div></div>
+<div class="card trend">
+<h2>Yearly trend</h2>
+<div id="yearTrend"></div></div>
+<div class="card">
+<h2>Daily time calendar</h2><p id="heatMonth"></p>
+<div class="heat" id="heat"></div><small>Dashed = no record · stronger tint = more recorded time. Select a date to inspect it.</small></div></div>
+<div class="card">
+<h2>Time invested</h2>
+<div id="chart" class="chart"></div><small>Bars show recorded time; hover for exact values.</small></div>
+<div class="split">
+<div class="card">
+<div class="record-heading"><h2 id="activityHeading">Activity breakdown</h2><small id="activityCount"></small></div>
+<div id="breakdown" class="record-list" role="region" aria-labelledby="activityHeading" tabindex="0"></div></div>
+<div class="card">
+<div class="record-heading"><h2 id="historyHeading">Daily records</h2><small id="historyCount"></small></div>
+<div id="recordScroll" class="record-list" role="region" aria-labelledby="historyHeading" tabindex="0"><table><thead><tr><th>Date</th><th>Time</th><th>Target</th></tr></thead><tbody id="history"></tbody></table></div></div></div>
+<div class="card">
+<button id="exportAll">Export all data</button> <label>Import backup <input type="file" id="importAll" accept="application/json"></label><hr><h3>Import historical activity</h3><p>Merge StudyGroup daily totals; existing recorded dates are skipped. Monthly source statistics are retained separately.</p><label>Historical JSON <input type="file" id="importHistorical" accept="application/json"></label><p id="syncStatus" role="status"></p></div></section>
+<section id="roadmap" aria-label="Roadmap"><div class="card rmTop">
+<div class="row rmHead"><div><div class="eyebrow" id="rmMode">Active roadmap</div><h2 id="rmPlanName">My roadmap</h2></div><button class="primary" id="rmAdd">＋ Add task</button></div>
+<div class="row rmLibrary">
+<label>View roadmap <select id="rmChooser"></select></label>
+<button id="rmRestore" hidden>Make active</button>
+<button id="rmRename">Rename</button>
+<button id="rmNew">Import new roadmap</button></div>
+<div class="rmOverview"><div id="rmRing"><strong id="rmPct"></strong></div><div><small id="rmCount"></small><h3 id="rmNext"></h3><small id="rmWhere"></small></div></div>
+<div id="rmTracks"></div></div>
+<div class="row rmNav"><button data-view="plan" class="active">Monthly plan</button><button data-view="timeline">Milestones</button><button data-view="backup">Manage data</button></div>
+<div class="card" id="rmPlan">
+<div class="row rmTools"><input id="rmSearch" type="search" placeholder="Search tasks" aria-label="Search tasks"><select id="rmFilter" aria-label="Track"><option value="">All tracks</option></select><select id="rmDone" aria-label="Status"><option value="">All tasks</option><option value="open">Open</option><option value="done">Completed</option></select><button id="rmExpand">Expand all</button><button id="rmCollapse">Collapse all</button></div>
+<div id="rmList"></div></div>
+<div class="card" id="rmTimeline" hidden></div>
+<div class="card" id="rmBackup" hidden><h2>Roadmap files</h2>
+<p>Export the selected plan or download a sample JSON file to edit. Importing a new plan archives your active one with its progress. Choose an archive above to review or reactivate it.</p>
+<div class="row"><button id="rmExport">Export selected plan</button><button id="rmExample">Download template</button><button id="rmReset">Clear checkmarks</button></div>
+<p>Analytics → Export all data includes every archived roadmap.</p></div>
+<dialog id="rmImportBox" aria-labelledby="rmImportHeading"><h2 id="rmImportHeading">Import new roadmap</h2>
+<p id="rmExplain"></p>
+<label class="field">Roadmap JSON<input id="rmImport" type="file" accept=".json,application/json"></label>
+<label class="field">Plan name<input id="rmNewName" maxlength="100" placeholder="2028 study plan"></label>
+<p id="rmSummary" role="status"></p>
+<div class="row"><button class="primary" id="rmConfirm" disabled>Import and activate</button><button id="rmClose">Cancel</button><button id="rmSample">Download template</button></div>
+</dialog>
+<dialog id="rmDialog" aria-labelledby="rmHeading"><form id="rmForm">
+<h2 id="rmHeading">Add task</h2>
+<label class="field">Task<input id="rmTitle" maxlength="200" required></label>
+<label class="field">Schedule by
+<select id="rmPrecision"><option value="month">Month only</option><option value="date">Specific date</option></select></label>
+<div id="rmMonthRow"><label class="field">Month<input type="month" id="rmMonth" pattern="[1-9][0-9]{3}-(0[1-9]|1[0-2])" placeholder="YYYY-MM" required></label></div>
+<div id="rmDateRow" hidden><label class="field">Task date<input id="rmDate" type="date" min="1000-01-01" max="9999-12-31" disabled></label></div>
+<label class="field">Track<select id="rmTrack"></select></label>
+<div class="row"><button type="submit" class="primary">Save task</button><button type="button" id="rmCancel">Cancel</button><button type="button" id="rmDelete">Delete</button></div></form></dialog>
+</section>
+<footer>Personal planning tool · Flexible by design · Signed-in workspace · Reload to fetch changes from another device.</footer></main><script src="js/notifications.js"></script><script src="js/milestones.js"></script>
+<script src="js/streak-rules.js"></script>
+<script src="js/city-art.js"></script>
+<script src="js/streak-ui.js"></script>
+<script src="js/historical.js"></script><script src="js/routine-import.js"></script><script src="js/api.js"></script><script src="js/roadmap.js"></script><script src="js/routine-summary.js"></script><script src="js/reminders.js"></script><script src="js/productivity.js"></script><script src="js/visual-analytics.js"></script><script src="js/dashboard.js"></script>
+</body></html>

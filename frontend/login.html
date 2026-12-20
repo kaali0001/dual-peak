@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sign in · Dual Peak</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    
+    <main class="auth-wrap">
+        <section class="panel auth-card">
+            <div class="eyebrow">Personal workspace</div>
+            <h1>Dual Peak</h1>
+            <p class="muted">Sign in to access your routine, streak city and roadmap.</p>
+            <form method="post" action="/login"><input type="hidden" name="csrf" value="__CSRF__"><label
+                    for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username"
+                    maxlength="254" required autofocus><label for="password">Password</label><input id="password"
+                    name="password" type="password" autocomplete="current-password" maxlength="256" required>
+                <div class="auth-error" role="alert">__ERROR__</div><button type="submit">Sign in</button>
+            </form>
+            <p class="muted" style="font-size:12px;margin-top:24px">Access is restricted to accounts provisioned by the
+                administrator. No public registration.</p>
+        </section>
+    </main>
+</body>
+<footer>
+</footer>
+</html>

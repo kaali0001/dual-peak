@@ -1,0 +1,38 @@
+#cityBadge {
+ display:flex;align-items:center;text-align:left;gap:18px;width:100%;
+ padding:10px 20px 10px 10px;overflow:hidden;
+}
+#tinyCity {width:clamp(120px,19%,180px);border-radius:14px}
+.badgeCopy {display:grid;gap:2px;flex:1}
+#tinyCount {font-size:23px;line-height:1.2}
+#tinyQuote,.cityFoot p,#cityDesc,#actual {font-size:14px;color:var(--muted)}
+.cityLink {color:var(--accent);font-weight:600}
+#streakCity {padding:0;scroll-margin-top:100px}
+.cityHeader {justify-content:space-between;padding:15px 22px}
+.cityHeader h2 {margin:0}
+.cityLayout {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);border-block:1px solid var(--line)}
+#sky {display:grid;align-items:center;grid-template-columns:minmax(0,1fr)}
+#city {display:block;width:100%}
+.cityInfo,.cityFoot {padding:20px 24px}
+.cityInfo {align-self:center}
+#cityCount {font-size:clamp(30px,4vw,44px);letter-spacing:-1.4px}
+#cityQuote {margin:0 0 20px;color:var(--text);font-size:17px}
+#cityDesc,.cityFoot p {margin:3px 0 12px}
+#cityNext {display:block}
+#todayCredit,#explore summary {color:var(--accent)}
+#explore summary {cursor:pointer;width:fit-content}
+#previewDay {flex:1;min-width:100px;accent-color:var(--accent)}
+#milestones {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#milestones button,#motion {font-size:13px;padding:7px 10px}
+#milestones b {color:var(--blue);margin-right:6px}
+@media(max-width:760px) {
+ .cityLayout {grid-template-columns:1fr}
+ #cityBadge {gap:10px;padding:10px}
+ .cityLink {display:none}
+ #tinyQuote {font-size:12px}
+ #tinyCity {width:36%}
+ #streakCity {scroll-margin-top:165px}
+ .cityHeader,.cityInfo,.cityFoot {padding:14px}
+ #nav {gap:6px}
+}
+#tinyCredit {color:var(--accent);margin-top:5px;font-weight:600}

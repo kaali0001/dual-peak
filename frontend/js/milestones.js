@@ -1,0 +1,38 @@
+// [day, title, description, swatch]. Keep thresholds in ascending order.
+const stages=[
+[0,'Empty island','A little land surrounded by water.','#839dbf'],
+[1,'Garden shed','The first shelter goes up beside a young tree.','#92d7ad'],
+[3,'Woodland hut','A pitched roof, a chimney and a growing garden.','#92d7ad'],
+[7,'First home','A painted cottage with warm windows and a garden path.','#92d7ad'],
+[14,'First tower','A new floor rises each day, up to ten floors.','#65dfb5'],
+[24,'New neighbours','A second tower joins the skyline. Smaller blocks fill the streets.','#65dfb5'],
+[40,'City traffic','Little cars travel along the waterfront roads.','#8daaff'],
+[70,'First flight','A plane crosses the skyline above the city.','#8daaff'],
+[100,'Lantern festival','Golden lanterns, strings of lights and fireworks light up the harbour.','#ffb875'],
+[150,'Balloon parade','Striped balloons drift above the lantern festival.','#ffac83'],
+[200,'Aurora festival','A luminous Ferris wheel opens beneath ribbons of polar light.','#d4a1ff'],
+[250,'Crystal winter','Snow falls on the rooftops. Ice crystals rise around the island.','#ace7ff'],
+[300,'Phoenix flight','A flock of glowing drones forms a phoenix above the skyline.','#ff945c'],
+[365,'Orbital city','The island lifts into orbit. A rocket and a ringed planet share the sky.','#77d8ff'],
+[400,'Solar station','A research station unfolds its solar panels above the city.','#78ceff'],
+[450,'Star gate','A spinning golden portal opens behind the towers.','#ffe098'],
+[500,'God of the skies','A winged guardian rises above a city of gold, crowned by a celestial halo.','#ffe0a2']];
+const messages={
+0:'Pick one thing you’re curious about. Start there.',
+1:'You laid the first stone. That’s how a city begins.',
+3:'Three days, three chances to get a little better.',
+7:'One week in. What feels easier than it did on day one?',
+14:'Two weeks of practice. Your first tower is taking shape.',
+24:'Look how much you’ve built, one ordinary day at a time.',
+40:'Your streets are busy. Take a moment to enjoy the view.',
+70:'Remember the little shed? Now you have a skyline.',
+100:'A hundred days. Every lantern marks a day you showed up.',
+150:'From up here, you can see how far those small steps took you.',
+200:'Two hundred days of learning. What would you teach your day-one self?',
+250:'Even on quiet days, your city keeps growing.',
+300:'Three hundred days. Think of a skill you once thought was out of reach.',
+365:'A whole year of learning. You’ve taken your city into orbit.',
+400:'Four hundred days. What question would you love to explore next?',
+450:'At the gate between worlds, take a look back at the one you built.',
+500:'You turned a shed into a golden city. Five hundred days, all yours.'
+};

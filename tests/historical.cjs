@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({structuredClone});vm.runInContext(fs.readFileSync('frontend/js/historical.js','utf8'),ctx);
+ctx.data={format:'historical_daily_totals_v1',months:[{month:'2020-01',productivity_score:50,productivity_score_max:100,productivity_label:'sample',reported_sessions:2,reported_total_minutes:60,subject_totals_minutes:{Reading:60},extracted_total_minutes:60,daily_records:[{date:'2020-01-01',minutes:60},{date:'2020-01-02',minutes:0}]}]};
+ctx.state={journal:{},sessions:[]};const run=()=>vm.runInContext("prepareHistoricalImport(state,data,'2020-02-01')",ctx);const a=run();assert.equal(a.minutes,60);assert.equal(a.zero,1);ctx.state=a.next;assert.equal(run().skipped,2);console.log('Historical import passed');

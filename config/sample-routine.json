@@ -1,0 +1,64 @@
+{
+  "format": "dual_peak_routine_v1",
+  "slots": [
+    [
+      "00:00–08:00",
+      "Rest",
+      "Adjust sleep to your needs."
+    ],
+    [
+      "08:00–09:00",
+      "Morning routine",
+      "Breakfast and planning."
+    ],
+    [
+      "09:00–12:00",
+      "Work or study",
+      "Choose priorities and take breaks."
+    ],
+    [
+      "12:00–13:00",
+      "Lunch",
+      "Take a break."
+    ],
+    [
+      "13:00–16:00",
+      "Flexible commitments",
+      "Work, study or errands."
+    ],
+    [
+      "16:00–18:00",
+      "Personal time",
+      "Relax or enjoy a hobby."
+    ],
+    [
+      "18:00–20:00",
+      "Dinner and free time",
+      "Adjust as needed."
+    ],
+    [
+      "20:00–00:00",
+      "Evening routine",
+      "Relax and prepare for tomorrow."
+    ]
+  ],
+  "activities": [
+    {
+      "id": "sample-0",
+      "name": "Study"
+    },
+    {
+      "id": "sample-1",
+      "name": "Project work"
+    },
+    {
+      "id": "sample-2",
+      "name": "Reading"
+    },
+    {
+      "id": "sample-3",
+      "name": "Personal learning"
+    }
+  ],
+  "goal": 120
+}

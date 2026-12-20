@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({structuredClone});vm.runInContext(fs.readFileSync('frontend/js/routine-import.js','utf8'),ctx);
+ctx.state={activities:[{id:'a',name:'Old'}],activityNames:{a:'Old'},'2020-01-01':{times:{a:60}},roadmap:{tasks:[]},journal:{},sessions:[]};ctx.data={format:'dual_peak_routine_v1',slots:[['09:00–10:00','Study','']],activities:[{id:'a',name:'New'}],goal:90};
+const run=()=>vm.runInContext("prepareRoutineImport(state,data,()=> 'new-id')",ctx);const next=run();assert.equal(next.activities[0].id,'new-id');assert.equal(next.activityNames.a,'Old');assert.equal(next['2020-01-01'].times.a,60);assert.equal(next.goal,90);assert.equal(ctx.state.activities[0].name,'Old');ctx.data.activities.push({id:'a',name:'Duplicate'});assert.throws(run);console.log('Routine import tests passed');

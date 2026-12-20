@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const summary = vm.runInNewContext(fs.readFileSync(__dirname+'/../frontend/js/routine-summary.js','utf8')+';routineSummary');
+const plan = [['10:00–11:00','Studio'],['23:00-06:00','Rest'],['09:00 — 10:00','Walk'],['Flexible','Read']];
+assert.equal(summary(plan,0).current.name,'Rest');
+assert.equal(summary(plan,360).current,undefined);
+assert.equal(summary(plan,360).next.name,'Walk');
+assert.equal(summary(plan,600).current.name,'Studio');
+assert.equal(summary(plan,1380).next.tomorrow,true);
+assert.equal(summary(plan,1380).next.name,'Walk');
+assert.equal(summary([],0).next,undefined);
+assert.equal(summary([['Flexible','Read']],0).current,undefined);
+assert.equal(summary([['00:00–24:00','Travel']],1439).current.name,'Travel');
+console.log('Schedule summary tests passed');

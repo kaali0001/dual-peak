@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({});
+for(const f of ['streak-rules','productivity'])vm.runInContext(fs.readFileSync('frontend/js/'+f+'.js','utf8'),ctx);
+vm.runInContext(`const s={'2026-12-01':{times:{a:120}},'2026-12-02':{times:{a:60}},'2026-12-04':{times:{a:999}},sessions:[{minutes:120}]};`,ctx);
+const run=x=>vm.runInContext(x,ctx);
+assert.equal(run("productivityScore(s,['2026-12-01','2026-12-02','2026-12-03','2026-12-04'],'2026-12-03',120).score"),83);
+assert.equal(run("productivityScore(s,['2026-12-03'],'2026-12-03',120).score"),null);
+assert.equal(run("productivityScore(s,['2026-12-01'],'2026-12-03',60).score"),100);
+assert.equal(run("productivityScore(s,['2026-12-03'],'2026-12-04',60).score"),0);
+assert.equal(run("productivityMonthDates('2028-02-01').length"),29);
+assert.equal(run("productivityScore(s,['2026-12-01','2026-12-01'],'2026-12-03',120).days"),1);
+console.log('Productivity tests passed');

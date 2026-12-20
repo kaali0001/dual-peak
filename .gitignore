@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.sqlite3*
+*.db*
+data/
+imports/
+*backup*.json
+
+private/
+*private*.json
+*historical*.json
+studygroup*.json
+*.pem
+*.key
+*.sqlite*
+pat_token
