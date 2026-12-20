@@ -1,12 +1,19 @@
 services:
   roadmap:
-    build: .
+    image: kaali01/dual-peak:${DUAL_PEAK_VERSION:-latest}
     environment:
       PUBLIC_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
       TRUST_PROXY: '1'
+      WEB_CONCURRENCY: '1'
     volumes:
       - roadmap_data:/data
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
   caddy:
     image: caddy:2
     environment:
@@ -19,7 +26,16 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    depends_on:
+      roadmap:
+        condition: service_healthy
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
 volumes:
   roadmap_data:
   caddy_data:
